@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>borderland</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #1f1f1f;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #242222;
+        }
+        header {
+            border-bottom: 2px solid #9e5103;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #9e5103;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            color: #9e5103;
+            font-size: 1.1em;
+            margin-top: 0;
+        }
+        .meta-box {
+            background-color: #9c8162;
+            border: 1px solid #9e5103;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .meta-title {
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.85em;
+            color: #1f1f1f;
+            border-bottom: 1px solid #9e5103;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+        .meta-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .meta-list li {
+            display: grid;
+            grid-template-columns: 70px 1fr;
+            gap: 8px;
+        }
+        .meta-list li span {
+            text-align: left;
+        }
+        code {
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            background-color: #807e7e;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        pre {
+            background-color: #807e7e;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid #9e5103;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #9e5103;
+            color: black;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+        .btn:hover {
+            background-color: #733d06;
+        }
+        footer {
+            margin-top: 50px;
+            font-size: 0.85em;
+            color: #9e5103;
+            text-align: center;
+            border-top: 2px solid #9e5103;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>borderland</h1>
+        <p class="subtitle">Unofficial pkgsrc binary repository for NetBSD</p>
+    </header>
+
+    <main>
+        <section>
+            <a href="https://repo.borderland.hu/" class="btn">Binaries&rarr;</a>
+            <a href="https://distfiles.borderland.hu/" class="btn">Distfiles&rarr;</a>
+        </section>
+
+        <section class="meta-box">
+            <div class="meta-title">Based</div>
+            <ul class="meta-list">
+                <li><span>NetBSD:</span> @UNAME@</li>
+                <li><span>X11:</span> @X11@</li>
+                <li><span>pkgsrc:</span> @HASH@</li>
+                <li><span>python:</span> @PYTHON@</li>
+                <li><span>ruby:</span> @RUBY@</li>
+            </ul>
+        </section>
+
+        <section class="meta-box">
+            <div class="meta-title">conf</div>
+            <p>/etc/mk.conf: </p>
+            <pre>
+PYTHON_VERSIONS_ACCEPTED?=      ${PYTHON_VERSION_DEFAULT}
+RUBY_VERSIONS_ACCEPTED?=        ${RUBY_VERSION_DEFAULT}</pre>
+            <p>/usr/pkg/etc/repositories.conf: </p>
+            <pre>https://repo.borderland.hu/x86_64/All</pre>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; @YEAR@ borderland.hu | @kikadf</p>
+    </footer>
+
+</body>
+</html>
+
